@@ -41,3 +41,21 @@ Os dois módulos trabalham de forma integrada compartilhando exatamente as mesma
 ```
 ## Diagrama de arquitetura
 <img width="1987" height="1125" alt="image" src="https://github.com/user-attachments/assets/d4ef284d-b86f-41de-ba9e-008557989005" />
+
+---
+## 🛣️ Endpoints da API
+
+Abaixo está o mapeamento completo das rotas REST desenvolvidas, organizadas por domínio funcional:
+
+### 🔐 Autenticação (`/auth`)
+| Método | Rota | Descrição 
+| :--- | :--- | :--- | 
+| `GET` | `/ping` | Healthcheck que retorna o status online do servidor de sincronização
+### 👥 Usuários & Vínculos Familiares (`/usuarios`)
+| Método | Rota | Descrição
+| :--- | :--- | :--- |
+| `POST` | `/sync` | Recebe payload JSON do app mobile (batimentos, passos_por_hora, sono_horas), mescla com o dia existente, recalcula os Z-scores de toda a série histórica com controle de concorrência (Lock) e atualiza a ficha do paciente
+---
+
+## 👨‍💻 Autor
+Desenvolvido por Murilo — Responsável pela API de Sincronização e Pipeline de Dados do CuidaWatch.
