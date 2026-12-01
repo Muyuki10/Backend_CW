@@ -4,11 +4,12 @@ import glob
 import pandas as pd
 from datetime import datetime
 from preservar import preservar_textos
+from dotenv import load_dotenv
 
 # Configurações do Paciente e Parâmetros do CuidaWatch (iguais ao exportar_json.py)
-ID_PACIENTE = "murilo_fit3"
-DEVICE_FIT3 = "QVQirZhuQm"  # UUID da sua Galaxy Fit3 no Samsung Health
-PASTA_EXPORTACAO = "dados_samsung"  # Coloque os CSVs extraídos aqui (e adicione no .gitignore!)
+ID_PACIENTE = os.getenv("PACIENTE")
+DEVICE_FIT3 = os.getenv("DEVICE")  # UUID da sua Galaxy Fit3 no Samsung Health
+PASTA_EXPORTACAO = os.getenv("PASTA")  # Coloque os CSVs extraídos aqui (e adicione no .gitignore!)
 SAIDA_JSON = f"dados_prontos/json/paciente_{ID_PACIENTE}.json"
 
 MIN_HISTORICO = 7
