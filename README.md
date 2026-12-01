@@ -47,11 +47,11 @@ Os dois módulos trabalham de forma integrada compartilhando exatamente as mesma
 
 Abaixo está o mapeamento completo das rotas REST desenvolvidas, organizadas por domínio funcional:
 
-### 🔐 Autenticação (`/auth`)
+### status
 | Método | Rota | Descrição 
 | :--- | :--- | :--- | 
 | `GET` | `/ping` | Healthcheck que retorna o status online do servidor de sincronização
-### 👥 Usuários & Vínculos Familiares (`/usuarios`)
+### sincronização
 | Método | Rota | Descrição
 | :--- | :--- | :--- |
 | `POST` | `/sync` | Recebe payload JSON do app mobile (batimentos, passos_por_hora, sono_horas), mescla com o dia existente, recalcula os Z-scores de toda a série histórica com controle de concorrência (Lock) e atualiza a ficha do paciente
